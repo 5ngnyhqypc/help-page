@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liora 帮助与支持</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8186d5',
+                        secondary: '#9ca3af',
+                        background: '#fdf8fc',
+                        card: '#ffffff',
+                        question: '#6366f1',
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center py-10 px-4">
+    <!-- 页面标题 -->
+    <div class="text-center mb-8">
+        <h1 id="page-title" class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-primary mb-2">Liora 帮助与支持</h1>
+        <p id="page-subtitle" class="text-secondary text-sm">你的身体翻译官使用指南</p>
+    </div>
+
+    <!-- 语言切换按钮 -->
+    <div class="flex gap-2 mb-8">
+        <button id="btn-zh" onclick="switchLanguage('zh')" class="px-5 py-2 rounded-full bg-primary text-white text-sm font-medium transition-colors">中文</button>
+        <button id="btn-en" onclick="switchLanguage('en')" class="px-5 py-2 rounded-full bg-gray-100 text-gray-600 text-sm font-medium transition-colors">English</button>
+    </div>
+
+    <!-- 常见问题卡片 -->
+    <div class="w-full max-w-3xl bg-card rounded-3xl shadow-lg p-8 mb-12">
+        <h2 id="faq-title" class="text-lg font-bold text-primary mb-6">常见问题</h2>
+        
+        <div class="space-y-5">
+            <div>
+                <p id="q1" class="font-semibold text-question mb-1">Q: 一直显示"正在了解你的身体"?</p>
+                <p id="a1" class="text-gray-700">A: 需要连续7天健康数据建立专属基线，正常使用一周即可。</p>
+            </div>
+
+            <div>
+                <p id="q2" class="font-semibold text-question mb-1">Q: 提示需要健康权限，但我已经打开?</p>
+                <p id="a2" class="text-gray-700">A: 进入 设置 → 健康 → 数据访问权限 → 给 Liora 打开全部6项指标权限。</p>
+            </div>
+
+            <div>
+                <p id="q3" class="font-semibold text-question mb-1">Q: 状态判断不准?</p>
+                <p id="a3" class="text-gray-700">A: 坚持使用会越用越准；生理期数据会单独处理。</p>
+            </div>
+
+            <div>
+                <p id="q4" class="font-semibold text-question mb-1">Q: 没有通知提醒?</p>
+                <p id="a4" class="text-gray-700">A: 进入 设置 → Liora → 通知，打开允许通知。</p>
+            </div>
+
+            <div>
+                <p id="q5" class="font-semibold text-question mb-1">Q: 我的数据会上传吗？安全吗?</p>
+                <p id="a5" class="text-gray-700">A: App 完全无联网功能，所有数据仅存在你的设备本地，绝不上传、不收集、不共享。</p>
+            </div>
+
+            <div>
+                <p id="q6" class="font-semibold text-question mb-1">Q: 手表打开慢或闪退?</p>
+                <p id="a6" class="text-gray-700">A: 更新 watchOS 到最新版；重启 Apple Watch；重新配对。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="text-center text-secondary text-sm">
+        <p id="footer-contact" class="mb-2">联系我们 | Contact Us</p>
+        <p class="mb-4">bream.chatter_1b@icloud.com</p>
+        <p>© 2026 Liora</p>
+    </footer>
+
+    <script>
+        // 双语数据
+        const translations = {
+            zh: {
+                'page-title': 'Liora 帮助与支持',
+                'page-subtitle': '你的身体翻译官使用指南',
+                'faq-title': '常见问题',
+                'q1': 'Q: 一直显示"正在了解你的身体"?',
+                'a1': 'A: 需要连续7天健康数据建立专属基线，正常使用一周即可。',
+                'q2': 'Q: 提示需要健康权限，但我已经打开?',
+                'a2': 'A: 进入 设置 → 健康 → 数据访问权限 → 给 Liora 打开全部6项指标权限。',
+                'q3': 'Q: 状态判断不准?',
+                'a3': 'A: 坚持使用会越用越准；生理期数据会单独处理；也可手动标记当天正常/异常。',
+                'q4': 'Q: 没有通知提醒?',
+                'a4': 'A: 进入 设置 → Liora → 通知，打开允许通知。',
+                'q5': 'Q: 我的数据会上传吗？安全吗?',
+                'a5': 'A: App 完全无联网功能，所有数据仅存在你的设备本地，绝不上传、不收集、不共享。',
+                'q6': 'Q: 手表打开慢或闪退?',
+                'a6': 'A: 更新 watchOS 到最新版；重启 Apple Watch；重新配对。',
+                'footer-contact': '联系我们 | Contact Us'
+            },
+            en: {
+                'page-title': 'Liora Help & Support',
+                'page-subtitle': 'Your body translator guide',
+                'faq-title': 'Frequently Asked Questions',
+                'q1': 'Q: Why does it keep showing "Getting to know your body"?',
+                'a1': 'A: It takes 7 consecutive days of health data to establish a personalized baseline. Use the app normally for a week.',
+                'q2': 'Q: It prompts for health permissions, but I already enabled them?',
+                'a2': 'A: Go to Settings → Health → Data Access & Devices → Enable all 6 metrics for Liora.',
+                'q3': 'Q: The status assessment is inaccurate?',
+                'a3': 'A: It gets more accurate with continued use; menstrual cycle data is processed separately.',
+                'q4': 'Q: No notification alerts?',
+                'a4': 'A: Go to Settings → Liora → Notifications, enable Allow Notifications.',
+                'q5': 'Q: Will my data be uploaded? Is it secure?',
+                'a5': 'A: The app has no internet connectivity at all. All data stays locally on your device and is never uploaded, collected, or shared.',
+                'q6': 'Q: Watch app opens slowly or crashes?',
+                'a6': 'A: Update watchOS to the latest version; Restart Apple Watch; Re-pair your watch.',
+                'footer-contact': 'Contact Us'
+            }
+        };
+
+        let currentLang = 'zh';
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const data = translations[lang];
+            
+            // 更新所有文本
+            for (const [id, text] of Object.entries(data)) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            }
+
+            // 更新按钮样式
+            const btnZh = document.getElementById('btn-zh');
+            const btnEn = document.getElementById('btn-en');
+            
+            if (lang === 'zh') {
+                btnZh.className = 'px-5 py-2 rounded-full bg-primary text-white text-sm font-medium transition-colors';
+                btnEn.className = 'px-5 py-2 rounded-full bg-gray-100 text-gray-600 text-sm font-medium transition-colors';
+                document.documentElement.lang = 'zh-CN';
+            } else {
+                btnEn.className = 'px-5 py-2 rounded-full bg-primary text-white text-sm font-medium transition-colors';
+                btnZh.className = 'px-5 py-2 rounded-full bg-gray-100 text-gray-600 text-sm font-medium transition-colors';
+                document.documentElement.lang = 'en';
+            }
+        }
+    </script>
+</body>
+</html>
